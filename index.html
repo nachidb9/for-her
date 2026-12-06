@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#1c1228" />
+  <title>For Mabi ✨ A Little Question Before Midnight</title>
+
+  <!-- Cute inline heart SVG favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 56C25 50 8 38 8 22.5C8 14.5 14.2 8.5 21.8 8.5C26.4 8.5 30.1 11 32 14.6C33.9 11 37.6 8.5 42.2 8.5C49.8 8.5 56 14.5 56 22.5C56 38 39 50 32 56Z' fill='%23ff5c8a'/%3E%3C/svg%3E"
+  />
+
+  <!-- Warm romantic & friendly fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated starry sky & celebratory New Year fireworks canvas -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle romantic ambient glow orbs -->
+  <div class="ambient-glow ambient-glow--left" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--right" aria-hidden="true"></div>
+
+  <!-- Custom SVG twinkling warm fairy-light garland across the top -->
+  <div class="fairy-lights" aria-hidden="true">
+    <svg viewBox="0 0 1200 110" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M-10 18 Q 150 76 300 26 Q 450 82 600 22 Q 750 82 900 26 Q 1050 76 1210 18"
+        stroke="rgba(247, 214, 148, 0.38)"
+        stroke-width="2"
+        fill="none"
+      />
+      <g class="bulb bulb--1"><circle cx="75" cy="44" r="14" fill="rgba(255,214,122,0.22)"/><circle cx="75" cy="44" r="5" fill="#FFE6A3"/></g>
+      <g class="bulb bulb--2"><circle cx="165" cy="52" r="14" fill="rgba(255,146,184,0.22)"/><circle cx="165" cy="52" r="5" fill="#FFB3CE"/></g>
+      <g class="bulb bulb--3"><circle cx="255" cy="36" r="14" fill="rgba(255,214,122,0.22)"/><circle cx="255" cy="36" r="5" fill="#FFE6A3"/></g>
+      <g class="bulb bulb--4"><circle cx="365" cy="48" r="14" fill="rgba(255,214,122,0.22)"/><circle cx="365" cy="48" r="5" fill="#FFE6A3"/></g>
+      <g class="bulb bulb--5"><circle cx="465" cy="54" r="14" fill="rgba(255,146,184,0.22)"/><circle cx="465" cy="54" r="5" fill="#FFB3CE"/></g>
+      <g class="bulb bulb--6"><circle cx="555" cy="34" r="14" fill="rgba(255,214,122,0.22)"/><circle cx="555" cy="34" r="5" fill="#FFE6A3"/></g>
+      <g class="bulb bulb--7"><circle cx="655" cy="36" r="14" fill="rgba(255,146,184,0.22)"/><circle cx="655" cy="36" r="5" fill="#FFB3CE"/></g>
+      <g class="bulb bulb--8"><circle cx="755" cy="54" r="14" fill="rgba(255,214,122,0.22)"/><circle cx="755" cy="54" r="5" fill="#FFE6A3"/></g>
+      <g class="bulb bulb--9"><circle cx="855" cy="38" r="14" fill="rgba(255,146,184,0.22)"/><circle cx="855" cy="38" r="5" fill="#FFB3CE"/></g>
+      <g class="bulb bulb--10"><circle cx="965" cy="48" r="14" fill="rgba(255,214,122,0.22)"/><circle cx="965" cy="48" r="5" fill="#FFE6A3"/></g>
+      <g class="bulb bulb--11"><circle cx="1065" cy="48" r="14" fill="rgba(255,214,122,0.22)"/><circle cx="1065" cy="48" r="5" fill="#FFE6A3"/></g>
+      <g class="bulb bulb--12"><circle cx="1145" cy="32" r="14" fill="rgba(255,146,184,0.22)"/><circle cx="1145" cy="32" r="5" fill="#FFB3CE"/></g>
+    </svg>
+  </div>
+
+  <!-- Live floating kisses / sparkle particles overlay -->
+  <div id="burst-layer" aria-hidden="true"></div>
+
+  <main class="page-shell">
+    <!-- Subtle live New Year's countdown pill -->
+    <div class="countdown-pill" id="countdown-pill" aria-live="polite">
+      <svg class="countdown-sparkle" viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+        <path d="M12 2L14.2 9.2L21.5 11.5L14.2 13.8L12 21L9.8 13.8L2.5 11.5L9.8 9.2L12 2Z" fill="#F8D27C"/>
+      </svg>
+      <span id="countdown-label">Counting down to 2027</span>
+      <span class="countdown-dot" aria-hidden="true">•</span>
+      <span class="countdown-time" id="countdown-time">--d --h --m --s</span>
+    </div>
+
+    <!-- OPTIONAL STAGE 0: Cute Secret Passcode Gate (enabled only if CONFIG.passcode is set) -->
+    <section id="gate-stage" class="stage hidden" aria-label="Secret passcode">
+      <div class="card card--gate">
+        <div class="gate-lock-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+            <rect x="14" y="28" width="36" height="28" rx="10" fill="#FFE1EA" stroke="#E04F7E" stroke-width="3"/>
+            <path d="M22 28V20C22 14.5 26.5 10 32 10C37.5 10 42 14.5 42 20V28" stroke="#E04F7E" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M32 47C29.5 44.8 24 41.2 24 36.8C24 34.2 26 32.3 28.4 32.3C30 32.3 31.3 33.2 32 34.4C32.7 33.2 34 32.3 35.6 32.3C38 32.3 40 34.2 40 36.8C40 41.2 34.5 44.8 32 47Z" fill="#E04F7E"/>
+          </svg>
+        </div>
+        <p class="eyebrow">Private Delivery</p>
+        <h1 class="gate-title">Psst… just for you</h1>
+        <p class="gate-hint" id="gate-hint">Enter our secret word to open your New Year note.</p>
+        <form id="gate-form" class="gate-form" autocomplete="off">
+          <input
+            id="gate-input"
+            class="gate-input"
+            type="password"
+            placeholder="Secret word..."
+            aria-label="Secret word"
+            required
+          />
+          <button type="submit" class="btn btn--yes btn--compact">Unlock ✨</button>
+        </form>
+        <p id="gate-error" class="gate-error" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- STAGE 1: Secret Midnight Love Envelope -->
+    <section id="envelope-stage" class="stage" aria-label="Open your New Year note">
+      <div class="envelope-scene">
+        <!-- Existing cute peeking cats GIF resting playfully atop the envelope -->
+        <img
+          src="assets/peeking-cats.gif"
+          alt="Two cute cats peeking over the love letter"
+          class="peeking-cats"
+          width="176"
+          height="146"
+        />
+
+        <button
+          id="open-envelope-btn"
+          class="envelope-wrapper"
+          type="button"
+          aria-label="Open your New Year love letter"
+        >
+          <div class="envelope" id="envelope-box">
+            <div class="envelope__back"></div>
+            <div class="envelope__letter-peek">
+              <span class="envelope__letter-lines"></span>
+              <span class="envelope__letter-lines envelope__letter-lines--short"></span>
+            </div>
+            <div class="envelope__flap"></div>
+            <div class="envelope__front"></div>
+
+            <!-- Custom SVG crimson wax heart seal -->
+            <div class="wax-seal" aria-hidden="true">
+              <svg viewBox="0 0 80 80" width="76" height="76" fill="none">
+                <defs>
+                  <radialGradient id="waxGrad" cx="38%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#FF6B93"/>
+                    <stop offset="65%" stop-color="#D93262"/>
+                    <stop offset="100%" stop-color="#9E1941"/>
+                  </radialGradient>
+                </defs>
+                <path
+                  d="M40 6 C46 5 54 9 59 13 C65 17 72 24 73 33 C75 41 72 51 67 58 C62 65 54 71 45 73 C36 75 26 73 19 67 C12 61 7 52 7 42 C6 33 10 23 16 17 C22 10 31 7 40 6 Z"
+                  fill="url(#waxGrad)"
+                />
+                <circle cx="40" cy="40" r="24" stroke="rgba(255, 224, 232, 0.35)" stroke-width="2"/>
+                <path
+                  d="M40 52 C36 48.5 27 42.5 27 35.3 C27 31.2 30.2 28.2 34 28.2 C36.6 28.2 38.7 29.6 40 31.7 C41.3 29.6 43.4 28.2 46 28.2 C49.8 28.2 53 31.2 53 35.3 C53 42.5 44 48.5 40 52 Z"
+                  fill="#FFE6EE"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div class="envelope-caption">
+            <span class="handwriting" id="envelope-to">For Mabi</span>
+            <span class="tap-hint">Tap the heart seal to open ✨</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- STAGE 2: The Big Question Card -->
+    <section id="ask-stage" class="stage hidden" aria-label="Will you be my New Year's kiss?">
+      <article class="card card--ask">
+        <!-- Corner golden sparkles SVG -->
+        <svg class="corner-sparkle corner-sparkle--tl" viewBox="0 0 40 40" width="28" height="28" aria-hidden="true">
+          <path d="M20 2 L23 17 L38 20 L23 23 L20 38 L17 23 L2 20 L17 17 Z" fill="#EBB954"/>
+        </svg>
+        <svg class="corner-sparkle corner-sparkle--tr" viewBox="0 0 40 40" width="24" height="24" aria-hidden="true">
+          <path d="M20 4 L22.5 17.5 L36 20 L22.5 22.5 L20 36 L17.5 22.5 L4 20 L17.5 17.5 Z" fill="#F48FB1"/>
+        </svg>
+
+        <p class="eyebrow" id="ask-greeting">Hey Mabi ✨</p>
+
+        <!-- Seamless cream illustration frame -->
+        <div class="illustration-frame" id="illustration-frame">
+          <img
+            id="ask-image"
+            src="assets/cats-new-year-ask.jpg"
+            alt="Two adorable cats in gold New Year party hats with hearts and fairy lights"
+            class="illustration-img"
+            width="320"
+            height="320"
+          />
+        </div>
+
+        <p class="mood-caption" id="mood-caption">
+          Before the clock strikes twelve, there's only one person I want right next to me...
+        </p>
+
+        <h1 class="ask-title">
+          Will you be my<br />
+          <span class="ask-title__accent">New Year's kiss?</span>
+        </h1>
+
+        <p class="ask-subtext" id="ask-subtext">
+          Starting <span class="target-year">2027</span> with you is my favorite resolution.
+        </p>
+
+        <div class="button-arena" id="button-arena">
+          <button id="yes-btn" class="btn btn--yes" type="button">
+            <span>Yes, 1000%!</span>
+            <span class="btn-emoji" aria-hidden="true">💋</span>
+          </button>
+
+          <button id="no-btn" class="btn btn--no" type="button">
+            Hmm, let me think…
+          </button>
+        </div>
+
+        <p class="signature handwriting" id="ask-signature">— Love, Nachi</p>
+      </article>
+    </section>
+
+    <!-- STAGE 3: Celebration & Midnight Kiss Ticket -->
+    <section id="yes-stage" class="stage hidden" aria-label="Celebration">
+      <article class="card card--yes">
+        <div class="celebration-badge">
+          <span>✨ Officially Booked for Midnight ✨</span>
+        </div>
+
+        <div class="illustration-frame illustration-frame--yes">
+          <img
+            src="assets/cats-kiss-celebration.jpg"
+            alt="Two adorable cats sharing a sweet New Year kiss under pastel fireworks"
+            class="illustration-img"
+            width="320"
+            height="320"
+          />
+        </div>
+
+        <h1 class="yes-title">YAY!! Best <span class="target-year">2027</span> ever!</h1>
+        <p class="yes-message" id="yes-message">
+          I can't wait to count down from ten with you and start the new year right.
+        </p>
+
+        <!-- Scalloped vintage gold-foil Midnight Kiss Ticket -->
+        <div class="ticket" role="region" aria-label="Official Midnight Kiss Ticket">
+          <div class="ticket__main">
+            <div class="ticket__top">
+              <span class="ticket__kicker">OFFICIAL MIDNIGHT PASS</span>
+              <!-- Custom SVG clinking champagne glasses -->
+              <svg viewBox="0 0 40 32" width="32" height="26" fill="none" aria-hidden="true">
+                <path d="M11 6L15 16C15.5 17.8 14.3 19.6 12.5 20L12.5 27M8.5 27H16.5" stroke="#C98A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 6H15L14.5 14C14.2 16 12.6 17.4 10.6 17.2C8.8 17 7.6 15.5 7.7 13.7L8 6Z" fill="#FFE6A8" stroke="#C98A2E" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M29 6L25 16C24.5 17.8 25.7 19.6 27.5 20L27.5 27M23.5 27H31.5" stroke="#C98A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M25 6H32L32.3 13.7C32.4 15.5 31.2 17 29.4 17.2C27.4 17.4 25.8 16 25.5 14L25 6Z" fill="#FFE6A8" stroke="#C98A2E" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M20 1L20.8 4L23.8 4.8L20.8 5.6L20 8.6L19.2 5.6L16.2 4.8L19.2 4L20 1Z" fill="#F05A89"/>
+              </svg>
+            </div>
+            <p class="ticket__headline">One New Year's Kiss</p>
+            <div class="ticket__meta">
+              <div>
+                <span class="ticket__label">ADMIT ONE</span>
+                <span class="ticket__val">Mabi ♥</span>
+              </div>
+              <div>
+                <span class="ticket__label">WHEN</span>
+                <span class="ticket__val">Dec 31 · 11:59:59 PM</span>
+              </div>
+              <div>
+                <span class="ticket__label">FROM</span>
+                <span class="ticket__val">Nachi</span>
+              </div>
+            </div>
+          </div>
+          <div class="ticket__stub">
+            <span class="ticket__stamp">YES ✓</span>
+            <span class="ticket__serial" id="ticket-serial">NYE-2027</span>
+          </div>
+        </div>
+
+        <div class="yes-actions">
+          <button id="practice-kiss-btn" class="btn btn--yes" type="button">
+            <span>Send a practice kiss</span>
+            <span class="btn-emoji" aria-hidden="true">💋</span>
+          </button>
+          <p class="kiss-counter" id="kiss-counter" aria-live="polite"></p>
+        </div>
+
+        <button id="replay-btn" class="replay-link" type="button">
+          ↺ Replay from the envelope
+        </button>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
