@@ -1,5 +1,6 @@
 # New Year's Kiss Page ✨💋
 
+
 A cute, mobile-friendly static page asking your girlfriend to be your New Year's kiss—with custom kawaii cat illustrations, bespoke SVGs, an interactive wax-seal envelope, a playful dodging "No" button, a live countdown, celebratory fireworks, and an Official Midnight Kiss Ticket.
 
 ## Personalize in 10 Seconds
